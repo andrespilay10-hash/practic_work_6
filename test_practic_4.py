@@ -2,7 +2,6 @@
 """Тесты для функций работы с массивом."""
 
 import numpy as np
-import pytest
 
 from practic_4 import (
     division_maximum,
@@ -55,7 +54,7 @@ def test_find_maximum_sum(capsys):
 
     output = capsys.readouterr().out
     assert 'Индекс столбца (нумерация с 0): 1' in output
-    assert 'Максимальная сумма: 7'
+    assert 'Максимальная сумма: 7' in output
 
 
 def test_find_maximum_element(capsys):

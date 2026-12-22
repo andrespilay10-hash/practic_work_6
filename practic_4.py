@@ -1,5 +1,6 @@
 
 """Работа с массивом."""
+
 import numpy as np
 
 
@@ -46,17 +47,23 @@ def size_input():
     print('\n---- РАЗМЕР ----')
 
     while True:
+        values = input(
+            'Введите размер массива (через пробел): '
+        ).split()
+
+        if len(values) != 2:
+            print('Ошибка. Введите два целых числа.')
+            continue
+
         try:
-            rows, columns = map(
-                int,
-                input('Введите размер массива (через пробел): ').split()
-            )
+            rows = int(values[0])
+            columns = int(values[1])
         except ValueError:
             print('Ошибка. Введите два целых числа.')
             continue
 
         if rows < 1 or columns < 1:
-            print('Ошибка. Число не должно быть меньше 1.')
+            print('Ошибка. Число должно быть больше 0.')
             continue
 
         print('Размер массива задан.')
@@ -81,7 +88,7 @@ def array_creation(rows, columns):
             print('Массив создан.')
             return new_array
 
-        elif choice == 2:
+        if choice == 2:
             rng = np.random.default_rng()
             new_array = rng.integers(
                 1, 101, size=(rows, columns)
@@ -89,11 +96,10 @@ def array_creation(rows, columns):
             print('Массив создан.')
             return new_array
 
-        elif choice == 3:
+        if choice == 3:
             return new_array
 
-        else:
-            print('Нет такой операции.')
+        print('Нет такой операции.')
 
 
 def view_array(array):
@@ -175,24 +181,25 @@ def string_replacement(array):
 def find_maximum_sum(array):
     """Находит столбец с наибольшей суммой элементов."""
     col_sums = array.sum(axis=0)
-    max_col_index = np.argmax(col_sums)
+    max_col_index = int(np.argmax(col_sums))
 
     print('\n---- РЕЗУЛЬТАТ ----')
     print(f'Индекс столбца (нумерация с 0): {max_col_index}')
     print(f'Максимальная сумма: {col_sums[max_col_index]}')
 
-
 def find_maximum_element(array):
     """Находит максимальный элемент и его индексы."""
-    row_idx, col_idx = np.unravel_index(
+    indices = np.unravel_index(
         np.argmax(array), array.shape
     )
+
+    row_idx = int(indices[0])
+    col_idx = int(indices[1])
 
     print('\n---- РЕЗУЛЬТАТ ----')
     print('Максимальное значение:', array[row_idx, col_idx])
     print('Индекс строки (нумерация с 0):', row_idx)
     print('Индекс столбца (нумерация с 0):', col_idx)
-
 
 def main():
     """Запускает главную программу."""
@@ -205,6 +212,7 @@ def main():
 
         if choice == 1:
             rows, columns = size_input()
+            array = np.zeros((rows, columns), dtype=int)
 
         elif choice == 2:
             array = array_creation(rows, columns)
